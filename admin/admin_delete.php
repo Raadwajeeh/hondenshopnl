@@ -1,22 +1,17 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once '../php/auth.php';
+require_admin();
 
-if (empty($_SESSION['user_id']) || empty($_SESSION['is_admin']) || $_SESSION['is_admin'] != 1) {
-    header("Location: ../login.php");
-    exit;
-}
-
-require_once '../php/db.php';
-
-
-if (!isset($_GET['id'])) {
+// Verwijderen mag alleen via het formulier in het adminpaneel.
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['id'])) {
     header("Location: admin_products.php");
     exit;
 }
+verify_csrf();
 
-$id = intval($_GET['id']);
+require_once '../php/db.php';
+
+$id = intval($_POST['id']);
 
 $stmt = $conn->prepare("DELETE FROM products WHERE id = :id");
 $stmt->bindParam(':id', $id, PDO::PARAM_INT);
@@ -24,4 +19,3 @@ $stmt->execute();
 
 header("Location: admin_products.php");
 exit;
-?>

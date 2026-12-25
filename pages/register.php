@@ -61,6 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute();
 
         $newUserId = $conn->lastInsertId();
+        session_regenerate_id(true);
         $_SESSION['user_id']   = $newUserId;
         $_SESSION['user_name'] = $name;
 

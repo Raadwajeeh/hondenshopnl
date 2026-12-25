@@ -11,7 +11,7 @@ if (session_status() === PHP_SESSION_NONE) {
         </div>
 
             <form class="search-form">
-                <input type="text"placeholder="Zoek naar voer, snacks, speelgoed, bedden...">
+                <input type="text" placeholder="Zoek naar voer, snacks, speelgoed, bedden...">
                 <button type="submit">Zoeken</button>
             </form>
 
@@ -48,7 +48,7 @@ if (session_status() === PHP_SESSION_NONE) {
         </ul>
 
         <ul class="nav-right">
-            <li><a href="nog niet">NL ▾</a></li>
+            <li><span>NL</span></li>
             <li><a href="/hondenshopnl/pages/klantenservice.php">Klantenservice</a></li>
         </ul>
     </nav>
