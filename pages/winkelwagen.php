@@ -104,7 +104,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'clear') {
                             <li class="cart-item">
                                 <div class="cart-item-left">
                                     <img
-                                        src="fotos/<?= htmlspecialchars($item['image']); ?>"
+                                        src="../fotos/<?= htmlspecialchars($item['image']); ?>"
                                         alt="<?= htmlspecialchars($item['name']); ?>"
                                         class="cart-item-image"
                                     >

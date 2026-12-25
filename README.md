@@ -1,74 +1,66 @@
-# 🐶 DogLove Shop – PHP Webshop Project
+# HondenShopNL
 
-Een volledige educatieve webshop voor hondenproducten, gebouwd met PHP & MySQL.
-Dit project is ontwikkeld als onderdeel van de opleiding **MBO-4 Software Development (Web-App Development)**.
+A dog-shop webshop built with PHP and MySQL as a school project (MBO-4 Software Development). Visitors browse products and fill a cart; admins manage the product catalogue.
 
----
+This is a practice project. Orders and payments are not processed.
 
-## 📌 Projectoverzicht
+## Features
 
-**DogLove Shop (HondenShopNL)** is een eenvoudige maar complete webshop waarin gebruikers
-hondenproducten kunnen bekijken, toevoegen aan de winkelwagen en een account kunnen aanmaken.
-Daarnaast bevat het project een **admin-paneel** voor het beheren van producten (CRUD).
+- Product overview with category filter
+- Shopping cart stored in the session
+- Registration and login with hashed passwords
+- Admin panel to add, edit and delete products
+- PDO prepared statements, escaped output and CSRF protection in the admin panel
 
-Het project laat zien hoe een echte webshop technisch werkt, maar op een leerbaar MBO-4 niveau.
+## Tech stack
 
----
+PHP 8, MySQL / MariaDB (PDO), HTML, CSS
 
-## 🎯 Doel van het project
+## Getting started
 
-- Werken met PHP en MySQL (PDO)
-- Gebruik van sessions voor login en winkelwagen
-- Bouwen van een volledig CRUD-systeem
-- Toepassen van een duidelijke projectstructuur
-- Veilig omgaan met gebruikersgegevens (password_hash)
-- Front-end en back-end combineren in één web-app
+1. Install [XAMPP](https://www.apachefriends.org/) and start Apache and MySQL.
+2. Clone the project into the `htdocs` folder. The folder must be called `hondenshopnl`, because the menu links use that path.
 
----
+   ```bash
+   git clone https://github.com/Raadwajeeh/hondenshopnl.git
+   ```
 
-## 🧰 Gebruikte technologieën
+3. In phpMyAdmin, create a database called `hondenshopnl` and import `hondenshopnl.sql`.
+4. Open <http://localhost/hondenshopnl/>.
 
-- **HTML5** – Structuur van de pagina’s  
-- **CSS3** – Styling en responsive design  
-- **PHP** – Backend-logica  
-- **MySQL** – Database  
-- **PDO** – Veilige databaseverbinding  
-- **Sessions** – Login en winkelwagen  
-- **GET & POST** – Formulier- en filterverwerking  
+The defaults match XAMPP. For another server, set `DB_HOST`, `DB_USER`, `DB_PASS` and `DB_NAME` as environment variables.
 
----
+### Create an admin
 
-## 🗂️ Projectstructuur
+Register an account on the website, then run this in phpMyAdmin and log in again:
+
+```sql
+UPDATE users SET is_admin = 1 WHERE email = 'you@example.com';
+```
+
+## Project structure
 
 ```text
 hondenshopnl/
-│
-├── index.php
-├── login.php
-├── register.php
-├── logout.php
-├── winkelwagen.php
-│
-├── contact.php
-├── klantenservice.php
-├── privacy.php
-├── over_ons.php
-│
+├── index.php            Product overview
+├── pages/               Login, register, cart, contact and information pages
+├── admin/               Product management (admins only)
 ├── php/
-│   ├── db.php
-│   ├── header.php
-│   └── footer.php
-│
-├── pages/
-│   ├── admin_products.php
-│   ├── admin_add.php
-│   ├── admin_edit.php
-│   └── admin_delete.php
-│
+│   ├── auth.php         Session, admin check and CSRF helpers
+│   ├── db.php           Database connection
+│   ├── head.php         Shared header
+│   ├── foot.php         Shared footer
+│   └── logout.php
 ├── css/
-│   ├── style.css
-│   └── cart.css
-│
-├── fotos/
-│
-└── hondenshopnl.sql
+├── fotos/               Product images
+└── hondenshopnl.sql     Tables and sample products
+```
+
+## Known limitations
+
+- The search field in the header is not connected yet.
+- There is no checkout.
+
+## Authors
+
+[Raadwajeeh](https://github.com/Raadwajeeh) and [PEzwartsEDU](https://github.com/PEzwartsEDU)

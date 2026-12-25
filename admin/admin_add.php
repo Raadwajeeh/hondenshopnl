@@ -1,12 +1,6 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-if (empty($_SESSION['user_id']) || empty($_SESSION['is_admin']) || $_SESSION['is_admin'] != 1) {
-    header("Location: ../login.php");
-    exit;
-}
+require_once '../php/auth.php';
+require_admin();
 
 require_once '../php/db.php';
 
@@ -19,6 +13,8 @@ $image = '';
 $category = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verify_csrf();
+
     $name        = trim($_POST['name'] ?? '');
     $description = trim($_POST['description'] ?? '');
     $price       = trim($_POST['price'] ?? '');
@@ -78,6 +74,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
 
             <form method="post" class="contact-form">
+                <?= csrf_field(); ?>
+
                 <label>Naam</label>
                 <input type="text" name="name" value="<?= htmlspecialchars($name); ?>">
 
