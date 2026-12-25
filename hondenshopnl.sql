@@ -78,16 +78,9 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `users`
+-- Er staan bewust geen gebruikers in dit bestand.
+-- Registreer via pages/register.php en maak dat account admin (zie README.md).
 --
-
-INSERT INTO `users` (`id`, `name`, `email`, `password_hash`, `is_admin`, `created_at`) VALUES
-(1, 'Admin', 'admin@hondenshop.nl', '$2y$10$tes0cvM4ing7QTquZC9GwOC0suBnGuaf6gsTZamWPvdXL3a8EGFpu', 1, '2025-12-07 04:39:09'),
-(2, 'Admin', 'admin@shop.nl', '$2y$10$ajpoolb33CxUsrnJrTkFBuDu9aHQ30o7Ly7nVMePfTDhlNcOExdCS', 1, '2025-12-07 05:02:20'),
-(3, 'Ahmed Ali', 'ahmed@example.com', '$2y$10$KxNyBnNlnMeRGq9I2J7/EOCGZjKWZSfIet1rRpbyey0eNlUExdZh6', 0, '2025-12-07 05:02:30'),
-(4, 'Sara Noor', 'sara@example.com', '$2y$10$TDtxGd8UvcsvKzuTBsUKCuzBKGyt4TBfwlqNMQf2GbjAbil00AuAO', 0, '2025-12-07 06:02:40'),
-(5, 'John Smith', 'john@example.com', '$2y$10$WbOoGuSJD9dpxItsyzrhxeXib6YlVKmHHFfhNjYtORI7m1yx1BiDK', 0, '2025-12-07 08:02:53'),
-(6, 'RaadWajeeh', 'rrqwajeeh@gmail.com', '$2y$10$4cEt.cUKOGs1AVJxue6eY.BIijRFy9FA8VnVSwIMBHCTSWMNRYBcu', 0, '2025-12-07 06:23:00');
 
 --
 -- Indexes for dumped tables
@@ -120,7 +113,7 @@ ALTER TABLE `products`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

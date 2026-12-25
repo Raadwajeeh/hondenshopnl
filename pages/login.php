@@ -20,23 +20,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute();
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if (!$user) {
-            $errors[] = "Geen gebruiker gevonden met dit e-mailadres.";
+        // Eén algemene melding, zodat niet zichtbaar is welke e-mailadressen bestaan.
+        if (!$user || !password_verify($password, $user['password_hash'])) {
+            $errors[] = "E-mailadres of wachtwoord klopt niet.";
         } else {
-            if (password_verify($password, $user['password_hash'])) {
-                $_SESSION['user_id']   = $user['id'];
-                $_SESSION['user_name'] = $user['name'];
-                $_SESSION['is_admin']  = ($user['is_admin'] == 1);
+            session_regenerate_id(true);
+            $_SESSION['user_id']   = $user['id'];
+            $_SESSION['user_name'] = $user['name'];
+            $_SESSION['is_admin']  = ($user['is_admin'] == 1);
 
-                if ($_SESSION['is_admin']) {
-                    header("Location: ../admin/admin_products.php");
-                } else {
-                    header("Location: ../index.php");
-                }
-                exit;
+            if ($_SESSION['is_admin']) {
+                header("Location: ../admin/admin_products.php");
             } else {
-                $errors[] = "Wachtwoord klopt niet.";
+                header("Location: ../index.php");
             }
+            exit;
         }
     }
 }

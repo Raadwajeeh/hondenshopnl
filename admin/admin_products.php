@@ -1,12 +1,6 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-if (empty($_SESSION['user_id']) || empty($_SESSION['is_admin']) || $_SESSION['is_admin'] != 1) {
-    header("Location: ../pages/login.php");
-    exit;
-}
+require_once '../php/auth.php';
+require_admin();
 
 require_once '../php/db.php';
 
@@ -62,15 +56,17 @@ $producten = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         </td>
                         <td style="border:1px solid #ddd; padding:6px;">
                             <img src="../fotos/<?= htmlspecialchars($p['image']); ?>"
-                                 alt=""
+                                 alt="<?= htmlspecialchars($p['name']); ?>"
                                  style="width:60px; height:60px; object-fit:cover;">
                         </td>
                         <td style="border:1px solid #ddd; padding:6px;">
                             <a href="admin_edit.php?id=<?= $p['id']; ?>">Bewerken</a> |
-                            <a href="admin_delete.php?id=<?= $p['id']; ?>"
-                               onclick="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
-                                Verwijderen
-                            </a>
+                            <form method="post" action="admin_delete.php" style="display:inline;"
+                                  onsubmit="return confirm('Weet je zeker dat je dit product wilt verwijderen?');">
+                                <?= csrf_field(); ?>
+                                <input type="hidden" name="id" value="<?= $p['id']; ?>">
+                                <button type="submit">Verwijderen</button>
+                            </form>
                         </td>
                     </tr>
                 <?php endforeach; ?>
