@@ -4,6 +4,8 @@ A dog-shop webshop built with PHP and MySQL as a school project (MBO-4 Software 
 
 This is a practice project. Orders and payments are not processed.
 
+![Product list of HondenShopNL with example products](docs/screenshot.webp)
+
 ## Features
 
 - Product overview with category filter
